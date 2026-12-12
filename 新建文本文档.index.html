@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王琼 | AI 视频制作 · 作品集</title>
+<style>
+  :root{
+    --bg:#0e0f13;
+    --card:#171922;
+    --card-hover:#1e2130;
+    --line:#2a2e3d;
+    --text:#e8eaf0;
+    --muted:#8b90a3;
+    --accent:#6c8cff;
+    --accent2:#a06cff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* ===== 顶部 ===== */
+  header{
+    padding:88px 0 56px;
+    background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(108,140,255,.22),transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .badge{
+    display:inline-block;font-size:13px;color:var(--accent);
+    border:1px solid rgba(108,140,255,.4);border-radius:99px;
+    padding:4px 14px;margin-bottom:20px;letter-spacing:.5px;
+  }
+  h1{font-size:44px;font-weight:800;letter-spacing:-.5px;line-height:1.15;}
+  h1 .grad{
+    background:linear-gradient(100deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .subtitle{font-size:17px;color:var(--muted);margin-top:16px;max-width:640px;}
+  .contacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .contacts a,.contacts span{
+    font-size:13.5px;padding:8px 16px;border-radius:10px;
+    background:var(--card);border:1px solid var(--line);color:var(--muted);
+    transition:.2s;
+  }
+  .contacts a:hover{border-color:var(--accent);color:var(--text);}
+
+  /* ===== 区块标题 ===== */
+  section{padding:64px 0;}
+  .sec-title{font-size:24px;font-weight:700;margin-bottom:8px;}
+  .sec-desc{color:var(--muted);font-size:14.5px;margin-bottom:32px;}
+
+  /* ===== 作品网格 ===== */
+  .grid{
+    display:grid;gap:22px;
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    overflow:hidden;cursor:pointer;transition:.25s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{background:var(--card-hover);border-color:#3d4considered;}
+  .card:hover{border-color:#3d4a6b;transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.4);}
+  .cover{
+    position:relative;aspect-ratio:16/9;overflow:hidden;
+    background:linear-gradient(135deg,#232840,#151824);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cover img{width:100%;height:100%;object-fit:cover;display:block;}
+  .cover .ph{font-size:13px;color:#4a5170;letter-spacing:1px;}
+  .play{
+    position:absolute;width:56px;height:56px;border-radius:50%;
+    background:rgba(108,140,255,.92);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;transform:scale(.8);transition:.25s;
+  }
+  .card:hover .play{opacity:1;transform:scale(1);}
+  .play::after{
+    content:"";border-left:16px solid #fff;
+    border-top:10px solid transparent;border-bottom:10px solid transparent;
+    margin-left:5px;
+  }
+  .card-body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column;}
+  .card-title{font-size:16.5px;font-weight:700;margin-bottom:6px;}
+  .card-role{font-size:13px;color:var(--accent);margin-bottom:10px;font-weight:600;}
+  .card-desc{font-size:13.5px;color:var(--muted);line-height:1.7;flex:1;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .tag{
+    font-size:11.5px;padding:3px 9px;border-radius:6px;
+    background:rgba(108,140,255,.12);color:#9aaeff;border:1px solid rgba(108,140,255,.2);
+  }
+
+  /* ===== 技能 ===== */
+  .skill-group{margin-bottom:22px;}
+  .skill-label{font-size:13px;color:var(--muted);margin-bottom:10px;letter-spacing:.5px;}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;}
+  .chip{
+    font-size:13.5px;padding:7px 15px;border-radius:9px;
+    background:var(--card);border:1px solid var(--line);
+  }
+
+  /* ===== 弹窗 ===== */
+  .modal{
+    position:fixed;inset:0;background:rgba(6,7,10,.94);
+    display:none;align-items:center;justify-content:center;
+    padding:32px;z-index:100;backdrop-filter:blur(6px);
+  }
+  .modal.on{display:flex;}
+  .modal-box{width:100%;max-width:960px;}
+  .modal-video{
+    position:relative;width:100%;aspect-ratio:16/9;background:#000;
+    border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  }
+  .modal-video iframe,.modal-video video{
+    position:absolute;inset:0;width:100%;height:100%;border:0;
+  }
+  .modal-title{font-size:19px;font-weight:700;margin-top:18px;}
+  .modal-meta{color:var(--muted);font-size:13.5px;margin-top:8px;}
+  .modal-close{
+    position:absolute;top:20px;right:26px;font-size:30px;color:#fff;
+    cursor:pointer;opacity:.65;line-height:1;transition:.2s;
+  }
+  .modal-close:hover{opacity:1;}
+
+  /* ===== 页脚 ===== */
+  footer{
+    border-top:1px solid var(--line);padding:40px 0;
+    text-align:center;color:var(--muted);font-size:13.5px;
+  }
+  footer a{color:var(--accent);}
+
+  @media(max-width:640px){
+    h1{font-size:32px;}
+    header{padding:56px 0 40px;}
+    section{padding:44px 0;}
+    .grid{grid-template-columns:1fr;}
+    .modal{padding:16px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="badge">AI 视频制作 · 组长</div>
+    <h1>王琼<br><span class="grad">AI 视频内容制作</span></h1>
+    <p class="subtitle">
+      覆盖脚本、分镜、AI 生成、剪辑到成片交付的全流程。具备带组与执行导演经验，能对项目进度、质量与交付负责。
+    </p>
+    <div class="contacts">
+      <a href="tel:15935989406">📱 15935989406</a>
+      <a href="mailto:wq15935989406@163.com">✉️ wq15935989406@163.com</a>
+      <!-- 换成你的B站/抖音主页 -->
+      <a href="#" target="_blank">🎬 视频主页</a>
+    </div>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2 class="sec-title">代表作品</h2>
+  <p class="sec-desc">点击卡片播放。建议精选 3–6 个最能体现能力的项目。</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="wrap">
+  <h2 class="sec-title">技能与工具</h2>
+  <p class="sec-desc">按实际熟练程度填写，面试时会被追问。</p>
+  <div id="skills"></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    王琼 · AI 视频制作 · <a href="mailto:wq15935989406@163.com">wq15935989406@163.com</a>
+  </div>
+</footer>
+
+<!-- 播放弹窗 -->
+<div class="modal" id="modal">
+  <span class="modal-close" id="close">×</span>
+  <div class="modal-box">
+    <div class="modal-video" id="videoBox"></div>
+    <div class="modal-title" id="mTitle"></div>
+    <div class="modal-meta" id="mMeta"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ★★★ 只改这里 ★★★
+   type: "bilibili"  → id 填 BV 号（如 "BV1xx411c7mD"）
+   type: "mp4"       → src 填视频直链（如 "videos/demo.mp4"）
+   type: "external"  → url 填任意网页链接（抖音/YouTube等）
+   cover: 封面图路径或图片直链，留空则显示占位
+   ============================================================ */
+const PROJECTS = [
+  {
+    title: "项目名称一",
+    role: "执行导演 / AI 制作组长",
+    desc: "一句话说明项目类型、你负责的环节、使用的工具组合。",
+    type: "bilibili",
+    id: "BV1wAyczKEEy",
+    cover: "",
+    tags: ["Seedance 2.5", "Midjourney", "分镜设计"]
+  },
+  {
+    title: "项目名称二",
+    role: "AI 制作组长",
+    desc: "说明团队规模、你如何分工、交付了什么。",
+    type: "bilibili",
+    id: "BV1kAyczKEGe",
+    src: "videos/demo.mp4",
+    cover: "images/cover2.jpg",
+    tags: ["Flow", "小云雀", "剪辑"]
+  },
+  {
+    title: "项目名称三",
+    role: "AI 制作",
+    desc: "说明你承担的具体环节与产出。",
+    type: "bilibili",
+    id: "BV1wAyczKEYA",
+    cover: "",
+    tags: ["LibTV", "TapNow", "成片交付"]
+  }
+];
+
+const SKILLS = [
+  { label: "AI 视频生成", items: ["Seedance 2.5", "Flow", "小云雀", "LibTV", "TapNow"] },
+  { label: "图像生成", items: ["Midjourney"] },
+  { label: "辅助 / 编程", items: ["Codex", "Gemini", "DeepSeek"] },
+  { label: "制作流程", items: ["脚本", "分镜", "生成", "剪辑", "成片交付", "带组管理"] }
+];
+
+/* ================= 以下不用改 ================= */
+const grid = document.getElementById("grid");
+
+PROJECTS.forEach((p, i) => {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="cover">
+      ${p.cover ? `<img src="${p.cover}" alt="${p.title}">` : `<span class="ph">封面占位</span>`}
+      <div class="play"></div>
+    </div>
+    <div class="card-body">
+      <div class="card-title">${p.title}</div>
+      <div class="card-role">${p.role || ""}</div>
+      <div class="card-desc">${p.desc || ""}</div>
+      <div class="tags">${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}</div>
+    </div>`;
+  card.onclick = () => openModal(p);
+  grid.appendChild(card);
+});
+
+const skillsBox = document.getElementById("skills");
+SKILLS.forEach(g => {
+  const div = document.createElement("div");
+  div.className = "skill-group";
+  div.innerHTML = `<div class="skill-label">${g.label}</div>
+    <div class="chips">${g.items.map(i => `<span class="chip">${i}</span>`).join("")}</div>`;
+  skillsBox.appendChild(div);
+});
+
+const modal = document.getElementById("modal");
+const videoBox = document.getElementById("videoBox");
+
+function openModal(p) {
+  let html = "";
+  if (p.type === "bilibili") {
+    html = `<iframe src="//player.bilibili.com/player.html?bvid=${p.id}&page=1&high_quality=1&danmaku=0&autoplay=1"
+      allowfullscreen scrolling="no" frameborder="0"></iframe>`;
+  } else if (p.type === "mp4") {
+    html = `<video src="${p.src}" controls autoplay playsinline></video>`;
+  } else {
+    html = `<div style="padding:40px;text-align:center;color:#8b90a3">
+      该项目为外链，<a href="${p.url}" target="_blank" style="color:#6c8cff">点击此处查看 →</a></div>`;
+  }
+  videoBox.innerHTML = html;
+  document.getElementById("mTitle").textContent = p.title;
+  document.getElementById("mMeta").textContent = `${p.role || ""}｜${(p.tags || []).join(" · ")}`;
+  modal.classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  modal.classList.remove("on");
+  videoBox.innerHTML = "";
+  document.body.style.overflow = "";
+}
+document.getElementById("close").onclick = closeModal;
+modal.onclick = e => { if (e.target === modal) closeModal(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+</script>
+</body>
+</html>
